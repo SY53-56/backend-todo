@@ -1,0 +1,21 @@
+<% layout('layouts/boilerplate')%>
+
+
+    <div class="container min-vh-100 d-flex justify-content-center align-items-center" style="background: linear-gradient(135deg, #c3ecf7, #a6c1ee)">
+        <div class="card shadow-lg rounded-4 col-12 col-md-6 p-4 bg-light">
+            <div class="card-header text-center bg-primary text-white fw-bold fs-4 rounded-top">
+             <h1 class="tex-bold font-weight-bold">your task</h1>
+            </div>
+            <% if (success && success.length > 0) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+            <div class="card-body">
+               
+                  <h1><strong>Title:</strong> <%=task.title %></h1>
+              <h1><strong>task:</strong> <%=task.workTask %></h1>
+            </div>
+        </div>
+    </div>

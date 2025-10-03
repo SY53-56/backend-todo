@@ -1,0 +1,63 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #c3ecf7, #a6c1ee);
+    min-height: 100vh;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+  }
+
+  img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+</style>
+
+<div class="container-fluid min-vh-100 d-flex align-items-center">
+  <div class="container py-5">
+    <div class="row align-items-center justify-content-between bg-white p-4 rounded shadow">
+      
+      <!-- Left Column: Heading and Tasks -->
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <h1 class="display-4 fw-bold text-primary font-weight-bold">TO DO LIST</h1>
+        <p class="lead text-secondary">Stay organized and productive</p>
+
+        <div class="mb-3 gap-3">
+            <h1>Hello, <%= user.username %>!</h1>
+          <a href="/task/new" class="btn btn-info py-2 px-4">Add task</a>
+          <a href="/task" class="btn btn-primary py-2 px-4">Check task</a>
+           
+           
+
+ 
+</div>
+ 
+      </div>
+
+      <!-- Right Column: Image -->
+      <div class="col-md-6 text-center">
+        <img 
+          src="https://tse2.mm.bing.net/th/id/OIP.wyeCG42uiDluKSdzo0L-JAHaHa?w=626&h=626&rs=1&pid=ImgDetMain" 
+          alt="To Do Logo" 
+          class="img-fluid shadow"
+        >
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+ 

@@ -1,0 +1,104 @@
+<% layout('layouts/boilerplate') %>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #c3ecf7, #a6c1ee);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  .card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    padding: 20px;
+  }
+
+  .range-wrapper {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+<div class="container py-5">
+  <div class="row mb-5 text-center">
+    <div class="col">
+      <h1 class="display-4 text-primary font-weight-bold">TO DO LIST</h1>
+      <p class="lead text-muted">Stay organized and productive</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Tasks Column -->
+    <div class="col-md-7">
+      <% if (tasks.length === 0) { %>
+        <div class="alert alert-info text-center">No tasks available. Add some!</div>
+      <% } else { %>
+        <% tasks.forEach(task => { %>
+          <div class="card">
+            <h5><strong>Title:</strong> <%= task.title %></h5>
+            <p><strong>Task:</strong> <%= task.workTask %></p>
+            
+            <div class="d-flex justify-content-between mx-5  mt-3 gap-3">
+              <a href="/task/<%= task._id %>/edit" class="btn btn-warning ">Edit</a>
+              <form action="/task/<%= task._id %>?_method=DELETE" method="POST" class="d-inline">
+                <button class="btn btn-danger">Delete</button>
+                 
+              </form>
+             <button class="complete-task btn btn-success">Mark as Completed</button>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+
+    <!-- Progress Column -->
+    <div class="col-md-5">
+      <div class="range-wrapper">
+        <h4 class="text-center mb-4">Weekly Completed Tasks</h4>
+        <form>
+          <div class="form-group">
+            <label for="formControlRange">Progress</label>
+            <input type="range" value="0" class="form-control-range" max="7" id="formControlRange">
+          </div>
+          <div id="rank" class="mt-3 text-center font-weight-bold text-primary">0 / 7 tasks completed</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<script>
+  const completeMarks = document.querySelectorAll(".complete-task")
+  const rank = document.querySelector("#rank")
+  const rang = document.querySelector("#formControlRange")
+  let score = 0
+  
+
+  completeMarks.forEach(button => {
+  button.addEventListener("click", () => {
+    if (score < parseInt(rang.max)) {
+      score += 1;
+      rang.value = score;
+      rank.innerText = `${score} / ${rang.max} tasks completed`;
+    } else {
+      score = 0;
+      rang.value = score;
+      rank.innerText = `${score} / ${rang.max} tasks completed`;
+
+      const p = document.createElement("p");
+      p.innerHTML = '🎉 You completed all tasks!';
+      rank.appendChild(p);
+    }
+  });
+});
+
+
+</script>

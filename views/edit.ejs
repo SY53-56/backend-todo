@@ -1,0 +1,32 @@
+<% layout('layouts/boilerplate')%>
+<div class="container min-vh-100 d-flex justify-content-center align-items-center">
+  <div class="card shadow-lg rounded-4 col-12 col-md-6 p-4 bg-light">
+    <div class="card-header bg-primary text-white fw-bold fs-4 rounded-top">
+      <% if (success && success.length > 0) { %>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <%= success %>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+<% } %>
+      
+      Featured
+    </div>
+    <div class="card-body">
+      <form action="/task/<%=task._id %>?_method=PUT" method="post">
+         <div class="mb-3 text-start">
+          <label for="exampleInputEmail1" class="form-label fw-semibold">Title</label>
+          <input  type="text" name="title"  class="form-control"  id="exampleInputEmail1" aria-describedby="emailHelp" value="<%=task.title %>" placeholder="Enter your title"
+          >
+        </div>
+        <div class="mb-3 text-start">
+          <label for="exampleInputEmail1" class="form-label fw-semibold">task</label>
+          <input  type="text"  class="form-control" name="workTask" value="<%= task.workTask %>"  id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter your task"
+          >
+        </div>
+        <button type="submit" class="btn btn-primary px-4 py-2">
+          Submit
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
