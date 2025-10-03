@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -14,7 +16,7 @@ const taskRoutes = require("./routes/task");
 const userRoutes = require("./routes/user");
 
 // --- MongoDB Connection ---
-mongoose.connect(process.env.DB_URL || 'mongodb://127.0.0.1:27017/blog-data', {
+mongoose.connect(process.env.DB_URL , {
     useNewUrlParser: true,
     useUnifiedTopology: true
 })
@@ -64,7 +66,7 @@ app.get("/main", (req, res) => {
 });
 
 // --- Start server ---
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
